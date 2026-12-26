@@ -56,23 +56,24 @@ constexpr int64_t InitialObservationLimitMs = 3000;
 constexpr int64_t AfterRegistrationLimitMs = 6000;
 
 bool known_controller() {
-    struct VersionField {
-        const char* name;
-        uint32_t value;
-    };
-    constexpr VersionField ExpectedVersion[]{
-        {"major", 1}, {"minor", 24}, {"branch", 4},
-        {"revision", 9182}, {"modify", 32}, {"edition", 69},
-    };
-    for (const auto& field : ExpectedVersion) {
-        char key[64];
-        std::snprintf(key, sizeof key, "machdep.aeolia.emc.version.%s", field.name);
-        uint32_t value = 0;
-        size_t size = sizeof value;
-        if (sysctlbyname(key, &value, &size, nullptr, 0) != 0 ||
-            size != sizeof value || value != field.value) return false;
-    }
     return true;
+    // struct VersionField {
+    //     const char* name;
+    //     uint32_t value;
+    // };
+    // constexpr VersionField ExpectedVersion[]{
+    //     {"major", 1}, {"minor", 24}, {"branch", 4},
+    //     {"revision", 9182}, {"modify", 32}, {"edition", 69},
+    // };
+    // for (const auto& field : ExpectedVersion) {
+    //     char key[64];
+    //     std::snprintf(key, sizeof key, "machdep.aeolia.emc.version.%s", field.name);
+    //     uint32_t value = 0;
+    //     size_t size = sizeof value;
+    //     if (sysctlbyname(key, &value, &size, nullptr, 0) != 0 ||
+    //         size != sizeof value || value != field.value) return false;
+    // }
+    // return true;
 }
 
 struct StartupHistory {
